@@ -25,7 +25,7 @@ A Firebase Auth session with no email claim (`request.auth.token.email == null`)
 _Avoid_: Guest user, unauthenticated user
 
 **Varlock**:
-Schema-driven configuration (`.env.schema`) with secrets resolved from Google Secret Manager via the `gsm()` resolver. Agents never create or edit `.env` files manually.
+Schema-driven configuration (`.env.schema`) with secrets resolved from Google Secret Manager by `gcloud`, which presents the PC's certificate, and by the `gsm()` resolver where `gcloud` has no session. Agents never create or edit `.env` files manually.
 _Avoid_: dotenv, env files, secrets in VITE_ vars
 
 **Middleware**:
